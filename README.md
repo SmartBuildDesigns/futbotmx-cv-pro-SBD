@@ -1,15 +1,21 @@
-## Descripción del Enfoque y Arquitectura
+# Copa FutBotMX - Computer Vision Challenge (Professional Category)
 
-[cite_start]Nuestra solución implementa un *pipeline* avanzado de visión por computadora diseñado para analizar la dinámica de partidos de fútbol robótico, superando el uso base de la tecnología SAM 3 (Segment Anything Model 3) [cite: 59] [cite_start]mediante técnicas de *fine-tuning* e integración con modelos de rastreo espacial complejo[cite: 121].
+## Inspiration: Where the Idea Comes From
 
-El flujo de procesamiento, desarrollado íntegramente en Python, se estructura en las siguientes capas arquitectónicas:
+This project was born from the core vision of the Copa FutBotMX: merging the global passion for soccer with advanced technological innovation. Recognizing the robotic soccer field as more than just a video feed, our team approached the challenge by treating the pitch as a dynamic spatial matrix. 
 
-1. [cite_start]**Segmentación Especializada (SAM 3 Fine-Tuning):** Utilizamos SAM 3 como motor central para detectar y segmentar objetos en los videos mediante *prompts* multimodales[cite: 66]. [cite_start]Para cumplir con las exigencias de rendimiento y precisión [cite: 122][cite_start], el modelo se somete a un proceso de *fine-tuning* con datos extraídos del dominio específico del torneo[cite: 223]. [cite_start]Esto garantiza una identificación robusta del campo de juego, los robots aliados, los robots rivales y el balón [cite: 160][cite_start], minimizando los falsos positivos frente a los cambios de iluminación y la perspectiva de las cámaras con IA[cite: 68].
+The inspiration stems from the intersection of artificial intelligence and spatial geometry. We realized that by applying advanced mapping concepts—similar to those used in complex architectural and engineering environments—we could transform raw pixel data into structured, tactical narratives. The goal was not only to track objects but to understand the spatial relationships and kinematics between the robotic agents, the ball, and the field itself over time.
 
-2. **Rastreo y Mapeo Espacial (Tracking & SLAM):** La salida de segmentación de SAM 3 se acopla con algoritmos de procesamiento en OpenCV y técnicas de SLAM (Simultaneous Localization and Mapping). [cite_start]Esta integración permite expandir el rastreo nativo [cite: 224] [cite_start]para construir una representación geométrica estable de la cancha, estimando trayectorias continuas, resolviendo oclusiones temporales entre robots [cite: 161] [cite_start]y calculando la cinemática de los agentes[cite: 225]. 
+## Objective and Development Approach
 
-3. **Extracción Lógica y Algoritmos Generativos:** Sobre la malla de datos vectoriales y las coordenadas extraídas, aplicamos algoritmos que procesan la relación espacial a lo largo del tiempo. [cite_start]Esto nos permite automatizar la detección de eventos clave estipulados en el reto, tales como pases, intercepciones, tiros a gol y colisiones[cite: 166].
+Our primary objective is to design and implement a highly robust, reproducible computer vision pipeline that extends the out-of-the-box capabilities of Meta's Segment Anything Model 3 (SAM 3). We aim to provide deep tactical insights into robotic soccer matches through a hybrid architecture of deep learning and spatial logic.
 
-4. **Visualización Analítica de Datos:** El *pipeline* concluye con un módulo de renderizado que traduce las métricas espaciales y temporales en visualizaciones de alto impacto. [cite_start]Generamos mapas de calor dinámicos para medir la actividad por zonas y diagramas de Voronoi [cite: 169, 170] [cite_start]que ilustran el control del espacio y la posesión en tiempo real, construyendo una narrativa técnica clara sobre el desarrollo táctico del partido[cite: 171].
+The development is structured across four main technical pillars:
 
-[cite_start]Este desarrollo garantiza resultados completamente reproducibles y métricas cuantitativas exactas[cite: 122, 123]. El flujo de trabajo y la arquitectura han sido modularizados, distribuyendo la carga de desarrollo e investigación con mi colaborador para asegurar una integración limpia y eficiente en cada fase del proyecto.
+* **Domain-Specific Segmentation (SAM 3 Fine-Tuning):** We utilize SAM 3 as our foundational engine for object detection. To meet the high-performance standards of the Professional Category, we fine-tune the model using domain-specific data from the tournament. This ensures highly accurate segmentation of the pitch, allied robots, rival robots, and the ball, mitigating issues caused by dynamic lighting and AI camera perspectives.
+* **Spatial Tracking and Mapping (SLAM & OpenCV):** We couple the segmentation outputs with Simultaneous Localization and Mapping (SLAM) techniques and OpenCV algorithms. This integration allows us to build a stable geometric representation of the field, maintain continuous trajectory tracking, resolve temporary occlusions, and calculate the precise kinematics of each robot.
+* **Algorithmic Event Detection:** Using the extracted spatial coordinates, we apply generative algorithms and spatial logic to analyze interactions over time. This enables the automated and accurate detection of key match events, such as passes, interceptions, shots on goal, and collisions.
+* **Tactical Data Visualization:** The final stage of our pipeline translates complex spatial-temporal metrics into high-impact visual analytics. We generate dynamic heatmaps to evaluate zone activity and render Voronoi diagrams to illustrate space control and possession in real-time, providing a comprehensive technical narrative of the match's tactical evolution.
+
+---
+*Developed for the Copa FutBotMX 2026.*
