@@ -17,5 +17,12 @@ The development is structured across four main technical pillars:
 * **Algorithmic Event Detection:** Using the extracted spatial coordinates, we apply generative algorithms and spatial logic to analyze interactions over time. This enables the automated and accurate detection of key match events, such as passes, interceptions, shots on goal, and collisions.
 * **Tactical Data Visualization:** The final stage of our pipeline translates complex spatial-temporal metrics into high-impact visual analytics. We generate dynamic heatmaps to evaluate zone activity and render Voronoi diagrams to illustrate space control and possession in real-time, providing a comprehensive technical narrative of the match's tactical evolution.
 
+## References & Resources
+
+* **SAM 3 Official Repository:** [facebookresearch/sam3](https://github.com/facebookresearch/sam3)
+* **SAM 3 Model Weights (Hugging Face):** [facebook/sam3](https://huggingface.co/facebook/sam3)
+* **SAM 3 Research Paper:** Carion et al. (2025). "SAM 3: Segment Anything with Concepts." [arXiv:2511.16719](https://arxiv.org/abs/2511.16719)
+* **Dataset & Tournament Info:** [Copa FutBotMX Official Site](https://secihti.mx/futbotmx/)
+
 ---
 *Developed for the Copa FutBotMX 2026.*
